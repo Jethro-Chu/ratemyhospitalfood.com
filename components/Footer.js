@@ -46,6 +46,7 @@ export default function Footer() {
           <div className="md:col-span-2">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-honey-300">About</p>
             <p className="mt-4 text-sm leading-6 text-cream-400">Ratings are community opinions and are provided for entertainment.</p>
+            <Link href="/privacy" className="mt-3 inline-block text-sm text-cream-300 transition-colors hover:text-white">Privacy policy</Link>
           </div>
         </div>
 
