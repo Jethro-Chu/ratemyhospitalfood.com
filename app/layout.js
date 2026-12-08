@@ -1,6 +1,11 @@
+import Script from "next/script";
+import { adsensePublisherId } from "../lib/adsense";
 import "./globals.css";
 
 export const metadata = {
+  ...(adsensePublisherId && {
+    other: { 'google-adsense-account': `ca-${adsensePublisherId}` },
+  }),
   metadataBase: new URL('https://ratemyhospitalfood.com'),
   title: {
     default: 'Rate My Hospital Food — Find out which hospitals actually have good food',
@@ -28,6 +33,13 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         {children}
+        {adsensePublisherId && (
+          <Script
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${adsensePublisherId}`}
+            strategy="afterInteractive"
+            crossOrigin="anonymous"
+          />
+        )}
       </body>
     </html>
   );
